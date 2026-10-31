@@ -169,12 +169,6 @@ pipeline {
                             
                             # 执行Python脚本
                             python3 /data/scacheck/codecheck.py --repository_name ${gitcodeTargetRepoName} --pr_id ${gitcodePullRequestIid}  --pr_scan_access_key ${CREATE_TASK_AK} --pr_scan_secret_key ${CREATE_TASK_SK}  --pr_result_access_key ${GET_RESULT_AK} --pr_result_secret_key  ${GET_RESULT_SK} --state_file ${state_file} --result_file ${result_file}
-                            
-                            # 检查执行结果
-                            if [ \$? -ne 0 ]; then
-                                echo "Python script execution failed"
-                                exit 1
-                            fi
                         """
 
                         // 等待文件生成
@@ -223,6 +217,11 @@ pipeline {
             script {
                 retry(3) {
                     echo "-------------------post failed-------------------"
+                    def result_file = "/tmp/cc_result/${gitcodeTargetRepoName}/${gitcodePullRequestIid}/cc_result_${seed}"
+                    if (fileExists(result_file)) {
+                        checkResult = readFile(result_file).trim()
+                    }
+                    println("Result link: ${checkResult}")
                     printComments(enableCodeCheck, checkState, "${gitcodePullRequestIid}", checkResult)
                     
                     withCredentials([string(credentialsId: 'opengauss_bot-gitcode-token', variable: 'GITCODE_TOKEN')]) {
