@@ -43,6 +43,7 @@ env:
   OMBASE_PKG2: https://opengauss.obs.cn-south-1.myhuaweicloud.com/2.0.0/x86_openEuler/openGauss-2.0.0-openEuler-64bit-all.tar.gz
   OMBASE_PKG3: https://opengauss.obs.cn-south-1.myhuaweicloud.com/3.0.0/x86_openEuler/openGauss-3.0.0-openEuler-64bit-all.tar.gz
   OMBAEE_PKG6: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/openEuler20.03/x86/openGauss-All-6.0.0-openEuler20.03-x86_64.tar.gz
+  OMBAEE_PKG7: https://opengauss.obs.cn-south-1.myhuaweicloud.com/7.0.0/openEuler20.03/x86/openGauss-All-7.0.0-openEuler20.03-x86_64.tar.gz
 
 stages:
   sync:
