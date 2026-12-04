@@ -55,8 +55,10 @@ package_upgrade_sha256=${workdir}/openGauss/output/upgrade_sql.sha256
 
 if [ "$gitcodeTargetBranch" == "2.0.0" ]; then
         base_package_path=/data/om/openGauss-2.0.0-openEuler-64bit-all.tar.gz
-elif [[ "$gitcodeTargetBranch"x = "master"x || "$gitcodeTargetBranch"x = "7.0.0"x || "$gitcodeTargetBranch"x = "6.0.0"x || "$gitcodeTargetBranch"x = "6.0.5"x ]]; then
+elif [[ "$gitcodeTargetBranch"x = "7.0.0"x || "$gitcodeTargetBranch"x = "6.0.0"x || "$gitcodeTargetBranch"x = "6.0.5"x ]]; then
         base_package_path=/data/om/openGauss-All-6.0.0-openEuler20.03-x86_64.tar.gz
+elif [[ "$gitcodeTargetBranch"x = "master"x ]]; then
+        base_package_path=/data/om/openGauss-All-7.0.0-openEuler20.03-x86_64.tar.gz
 elif [ "$gitcodeTargetBranch" == "7.0.0-RC2" ]; then
         base_package_path=/data/om/openGauss-All-6.0.0-openEuler20.03-x86_64.tar.gz
 elif [ "$gitcodeTargetBranch" == "7.0.0-RC1" ]; then
