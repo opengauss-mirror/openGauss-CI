@@ -96,6 +96,7 @@ stages:
                 curl -O ${OMBASE_PKG2}
                 curl -O ${OMBASE_PKG3}
                 curl -O ${OMBAEE_PKG6}
+                curl -O ${OMBAEE_PKG7}
               else
                 echo "------- not kown note [${MERGE_REQUEST_NOTE}] --- skip -------"
               fi
