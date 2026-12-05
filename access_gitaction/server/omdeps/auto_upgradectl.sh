@@ -184,6 +184,22 @@ countDown() {
         done
 }
 
+create_db() {
+        su - "${username}" -c 'bash -s' <<'EOS'
+        gsql -c 'create database db_a'
+        gsql -c "create database db_pg dbcompatibility = 'PG'"
+
+        gsql -c "create database db_b dbcompatibility = 'B'"
+        gsql -d db_b -c '\dx'
+
+        gsql -c "create database db_d dbcompatibility = 'D'"
+        gsql -d db_d -c 'create extension shark'
+        gs_guc set -Iall -Nall -c "shared_preload_libraries='security_plugin,shark'"
+        gs_om -t restart
+        gsql -d db_d -c '\dx'
+EOS
+}
+
 # 脚本运行日志
 logCheck() {
         if [ ! -e ${logfilesavepath}/$1 ]; then
@@ -597,6 +613,10 @@ preinstall
 countDown "UpgradeDb安装"
 install
 countDown "UpgradeDb数据库启动 指定hostname"
+# 仅 PR 目标分支为 master 时才执行 create_db，其他分支跳过
+if [[ "${gitcodeTargetBranch}" == "master" ]]; then
+        create_db
+fi
 startwithhostname
 countDown "集群升级"
 upgradectl
