@@ -185,6 +185,7 @@ countDown() {
 }
 
 create_db() {
+        echo -e "create db 'A','B','PG','D'"
         su - "${username}" -c 'bash -s' <<'EOS'
         gsql -c 'create database db_a'
         gsql -c "create database db_pg dbcompatibility = 'PG'"
@@ -614,7 +615,9 @@ countDown "UpgradeDb安装"
 install
 countDown "UpgradeDb数据库启动 指定hostname"
 # 仅 PR 目标分支为 master 时才执行 create_db，其他分支跳过
+echo "gitcodeTargetBranch...........................${gitcodeTargetBranch}"
 if [[ "${gitcodeTargetBranch}" == "master" ]]; then
+        echo "create_db.................................."
         create_db
 fi
 startwithhostname
