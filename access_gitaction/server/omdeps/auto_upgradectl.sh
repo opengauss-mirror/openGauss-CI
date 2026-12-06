@@ -185,6 +185,7 @@ countDown() {
 }
 
 create_db() {
+        echo -e "create db 'A','B','PG','D'"
         su - "${username}" -c 'bash -s' <<'EOS'
         gsql -c 'create database db_a'
         gsql -c "create database db_pg dbcompatibility = 'PG'"
