@@ -191,9 +191,6 @@ create_db() {
         gsql -c 'create database db_a'
         gsql -c "create database db_pg dbcompatibility = 'PG'"
 
-        gsql -c "create database db_b dbcompatibility = 'B'"
-        gsql -d db_b -c '\dx'
-
         gsql -c "create database db_d dbcompatibility = 'D'"
         gsql -d db_d -c 'create extension shark'
         gs_guc set -Iall -Nall -c "shared_preload_libraries='security_plugin,shark'"
