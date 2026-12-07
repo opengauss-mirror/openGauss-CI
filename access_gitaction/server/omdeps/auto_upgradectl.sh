@@ -185,7 +185,7 @@ countDown() {
 }
 
 create_db() {
-        echo -e "create db 'A','B','PG','D'"
+        echo -e "create db 'A','PG','D'"
         su - "${username}" -c 'bash -s' <<'EOS'
         source "/home/autotest/env"
         gsql -c 'create database db_a'
