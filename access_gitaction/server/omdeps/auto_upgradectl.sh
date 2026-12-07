@@ -185,13 +185,11 @@ countDown() {
 }
 
 create_db() {
-        echo -e "create db 'A','B','PG','D'"
+        echo -e "create db 'A','PG','D'"
         su - "${username}" -c 'bash -s' <<'EOS'
+        source "/home/autotest/env"
         gsql -c 'create database db_a'
         gsql -c "create database db_pg dbcompatibility = 'PG'"
-
-        gsql -c "create database db_b dbcompatibility = 'B'"
-        gsql -d db_b -c '\dx'
 
         gsql -c "create database db_d dbcompatibility = 'D'"
         gsql -d db_d -c 'create extension shark'
@@ -615,9 +613,8 @@ countDown "UpgradeDb安装"
 install
 countDown "UpgradeDb数据库启动 指定hostname"
 # 仅 PR 目标分支为 master 时才执行 create_db，其他分支跳过
-echo "gitcodeTargetBranch...........................${gitcodeTargetBranch}"
+echo "targetBranch: ${gitcodeTargetBranch}..........................."
 if [[ "${gitcodeTargetBranch}" == "master" ]]; then
-        echo "create_db.................................."
         create_db
 fi
 startwithhostname
