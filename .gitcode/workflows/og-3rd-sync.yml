@@ -1,20 +1,6 @@
 name: og-3rd-sync
 
 on:
-  push:
-    branches:
-      - master
-  pull_request_target:
-    # AtomGit 的活动名是 open、update、reopen。opened 和 synchronize 过不了校验。
-    # 不在这里 paths-ignore：纯 .gitcode/doc/docs/docs-lite 变更也必须起流水线，
-    # 由 prepare 打 ci-pipeline-success 并跳过 LLT；否则平台不触发、合入缺 success 标签。
-    types:
-      - open
-      - update
-      - reopen
-    branches:
-      - master
-      - '**'
   pull_request_comment:
     types:
       - created
@@ -27,6 +13,8 @@ on:
       - '^\s*/sync-3rd-master\s*$'
       - '^\s*/sync-deps\s*$'
       - '^\s*/check-3rd\s*$'
+      - '^\s*/sync-3rd-buildtools\s*$'
+      - '^\s*/sync-obstools\s*$'
   workflow_dispatch:
 
 permissions:
@@ -40,10 +28,27 @@ env:
   LINK_MASTER_PREFIX: https://opengauss.obs.cn-south-1.myhuaweicloud.com/latest/binarylibs/gcc10.3
   FILENAME_OEL2003_X86: openGauss-third_party_binarylibs_openEuler_x86_64.tar.gz
   FILENAME_OEL2003_ARM: openGauss-third_party_binarylibs_openEuler_arm.tar.gz
+  FILENAME_CENTOS_X86: openGauss-third_party_binarylibs_Centos7.6_x86_64.tar.gz
+  FILENAME_OEL2203_X86: openGauss-third_party_binarylibs_openEuler_2203_x86_64.tar.gz
+  FILENAME_OEL2203_ARM: openGauss-third_party_binarylibs_openEuler_2203_arm.tar.gz
+  FILENAME_OEL2403_X86: openGauss-third_party_binarylibs_openEuler_2403_x86_64.tar.gz
+  FILENAME_OEL2403_ARM: openGauss-third_party_binarylibs_openEuler_2403_arm.tar.gz
   OMBASE_PKG2: https://opengauss.obs.cn-south-1.myhuaweicloud.com/2.0.0/x86_openEuler/openGauss-2.0.0-openEuler-64bit-all.tar.gz
   OMBASE_PKG3: https://opengauss.obs.cn-south-1.myhuaweicloud.com/3.0.0/x86_openEuler/openGauss-3.0.0-openEuler-64bit-all.tar.gz
   OMBAEE_PKG6: https://opengauss.obs.cn-south-1.myhuaweicloud.com/6.0.0/openEuler20.03/x86/openGauss-All-6.0.0-openEuler20.03-x86_64.tar.gz
   OMBAEE_PKG7: https://opengauss.obs.cn-south-1.myhuaweicloud.com/7.0.0/openEuler20.03/x86/openGauss-All-7.0.0-openEuler20.03-x86_64.tar.gz
+  MAVEN: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/apache-maven-3.6.3-bin.tar.gz
+  OPENJDK_ARM: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/OpenJDK8U-jdk_aarch64_linux_hotspot_8u222b10.tar.gz
+  OPENJDK_X86: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/OpenJDK8U-jdk_x64_linux_hotspot_8u222b10.tar.gz
+  BISHENG_ARM: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/bisheng-jdk-17.0.10-linux-aarch64.tar.gz
+  BISHENG_X86: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/bisheng-jdk-17.0.10-linux-x64.tar.gz
+  CMAKE_ARM: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/cmake-3.19.5-Linux-aarch64.tar.gz
+  CMAKE_X86: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/cmake-3.19.5-Linux-x86_64.tar.gz
+  SCWS: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/scws-1.2.3.tar.bz2
+  CENTOS_REPO: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/CentOS-Base.repo
+  OPENEULER_REPO: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/openEuler_aarch64.repo
+  OBS_TOOLS_ARM: https://obs-community-intl.obs.ap-southeast-1.myhuaweicloud.com/obsutil/current/obsutil_linux_arm64.tar.gz
+  OBS_TOOLS_X86: https://obs-community-intl.obs.ap-southeast-1.myhuaweicloud.com/obsutil/current/obsutil_linux_amd64.tar.gz
 
 stages:
   sync:
@@ -53,9 +58,9 @@ stages:
       openGauss_Sync_3rd:
         name: Sync-3rd
         timeout-minutes: 60
-        runs-on: [ self-hosted, arch=arm ]
+        runs-on: [ self-hosted, server_x86, cpu=16 ]
         container:
-          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:llt-1.0.0
+          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:script-1.0.1
           options: --user root
         steps:
           - name: run_fastcheck
@@ -89,6 +94,11 @@ stages:
                 rm * -rf
                 curl -O ${LINK_MASTER_PREFIX}/${FILENAME_OEL2003_X86}
                 curl -O ${LINK_MASTER_PREFIX}/${FILENAME_OEL2003_ARM}
+                curl -O ${LINK_MASTER_PREFIX}/${FILENAME_CENTOS_X86}
+                curl -O ${LINK_MASTER_PREFIX}/${FILENAME_OEL2203_X86}
+                curl -O ${LINK_MASTER_PREFIX}/${FILENAME_OEL2203_ARM}
+                curl -O ${LINK_MASTER_PREFIX}/${FILENAME_OEL2403_X86}
+                curl -O ${LINK_MASTER_PREFIX}/${FILENAME_OEL2403_ARM}
               elif [ "${MERGE_REQUEST_NOTE}" == "/sync-deps" ]; then
                 mkdir -p /mnt/3rd/ombase/
                 cd /mnt/3rd/ombase/
@@ -97,9 +107,32 @@ stages:
                 curl -O ${OMBASE_PKG3}
                 curl -O ${OMBAEE_PKG6}
                 curl -O ${OMBAEE_PKG7}
+              elif [ "${MERGE_REQUEST_NOTE}" == "/sync-3rd-buildtools" ]; then
+                mkdir -p /mnt/3rd/buildtools/
+                cd /mnt/3rd/buildtools/
+                rm * -rf
+                curl -O ${MAVEN}
+                curl -O ${OPENJDK_ARM}
+                curl -O ${OPENJDK_X86}
+                curl -O ${BISHENG_ARM}
+                curl -O ${BISHENG_X86}
+                curl -O ${CMAKE_ARM}
+                curl -O ${CMAKE_X86}
+                curl -O ${SCWS}
+                curl -O ${CENTOS_REPO}
+                curl -O ${OPENEULER_REPO}
+                cd /mnt/3rd/         
+                ls *       
+              elif [ "${MERGE_REQUEST_NOTE}" == "/sync-obstools" ]; then
+                mkdir -p /mnt/3rd/obstools/
+                cd /mnt/3rd/obstools/
+                rm * -rf
+                curl -O ${OBS_TOOLS_ARM}
+                curl -O ${OBS_TOOLS_X86}
+                ls /mnt/3rd/
               else
                 echo "------- not kown note [${MERGE_REQUEST_NOTE}] --- skip -------"
               fi
               
               echo "--------------- openGauss-CI-Sync-3rd job end -----------------"
-      
+              
