@@ -1,0 +1,44 @@
+# openGauss CI pre-commit 镜像（ARM64）
+# 对应流水线：
+#   swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:pre-commit_arm_01
+#
+# 构建（在 aarch64 机器上）：
+#   docker build -t swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:pre-commit_arm_01 \
+#     -f .gitcode/docker/pre-commit/dockerfile_pre_commit \
+#     .gitcode/docker/pre-commit
+#
+# 推送：
+#   docker push swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:pre-commit_arm_01
+#
+# 说明：
+# - openlibing/pre-commit-action@v1.0.0 使用 `python` / `python -m pip` / `python -m pre_commit`
+# - 动作运行时仍可能再装一遍 pre-commit；镜像预装是为了加速和减少对 PyPI 的依赖
+# - 当前仓库 .pre-commit-config.yaml 只用 pre-commit-hooks，不需要 Go / gitleaks
+
+FROM openeuler/openeuler:24.03-lts-sp3
+
+ENV PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+    LANG=C.UTF-8 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/ \
+    PIP_TRUSTED_HOST=mirrors.aliyun.com \
+    PIP_TIMEOUT=120
+
+RUN yum install -y --setopt=install_weak_deps=False \
+        python3 \
+        python3-pip \
+        git-core \
+        ca-certificates \
+        findutils \
+    && ln -sf /usr/bin/python3 /usr/bin/python \
+    && python -m pip install --no-cache-dir --upgrade pip \
+    && python -m pip install --no-cache-dir 'pre-commit==4.6.0' \
+    && python --version \
+    && python -m pre_commit --version \
+    && git --version \
+    && yum clean all \
+    && rm -rf /var/cache/dnf /var/cache/yum \
+              /usr/share/man /usr/share/doc /usr/share/info \
+              /usr/share/locale /usr/share/cracklib
+
+WORKDIR /workspace
