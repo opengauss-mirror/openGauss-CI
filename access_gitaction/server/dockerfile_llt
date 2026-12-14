@@ -29,6 +29,8 @@ COPY entrypoint_llt.sh /usr/local/bin/
 
 COPY serverdeps/config_cmake_x86.ini /data/llt/PrivateBuild_tools/
 COPY serverdeps/config_cmake_arm.ini /data/llt/PrivateBuild_tools/
+COPY serverdeps/config_cmake_x8614.ini /data/llt/PrivateBuild_tools/
+COPY serverdeps/config_cmake_arm14.ini /data/llt/PrivateBuild_tools/
 COPY serverdeps/config.ini /data/llt/PrivateBuild_tools/
 COPY serverdeps/Private_LLT_Build.sh /data/llt/PrivateBuild_tools/
 COPY serverdeps/Private_Main.sh /data/llt/PrivateBuild_tools/
@@ -40,6 +42,7 @@ COPY serverdeps/02.cleanEnv_ipcs.sh /data/llt/PrivateBuild_tools/function/
 COPY serverdeps/03.get_osname.sh /data/llt/PrivateBuild_tools/function/
 COPY serverdeps/config_gcc7.ini /data/config/
 COPY serverdeps/config_gcc10.ini /data/config/
+COPY serverdeps/config_gcc14.ini /data/config/
 
 
 ENTRYPOINT ["/usr/local/bin/entrypoint_llt.sh"]

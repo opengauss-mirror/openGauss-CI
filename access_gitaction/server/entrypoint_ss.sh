@@ -242,6 +242,9 @@ function get_gcc_version() {
     if [[ "$gitcodeTargetBranch"x = "2.0.0"x || "$gitcodeTargetBranch"x = "3.0.0"x || "$gitcodeTargetBranch"x = "5.0.0"x ]]; then
         gcc_version=7.3
     fi
+    if [ -d "${openGauss3rdbinarylibs}/buildtools/gcc14.3" ]; then
+        gcc_version=14.3
+    fi
 }
 
 function export_env() {

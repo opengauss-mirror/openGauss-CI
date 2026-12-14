@@ -25,9 +25,15 @@ function prepare_deps() {
     if [ "$(uname -m)" = "aarch64" ]; then
         tar -xf /cmake-3.19.5-Linux-aarch64.tar.gz -C ${WORKSPACE}/dependency/cmake/ --strip-components 1
         cp /data/llt/PrivateBuild_tools/config_cmake_arm.ini /data/llt/PrivateBuild_tools/config_cmake.ini
+        if [ -d "${WORKSPACE}/openGauss-third_party_binarylibs/buildtools/gcc14.3" ]; then
+            cp /data/llt/PrivateBuild_tools/config_cmake_arm14.ini /data/llt/PrivateBuild_tools/config_cmake.ini
+        fi
     else
         tar -xf /cmake-3.19.5-Linux-x86_64.tar.gz -C ${WORKSPACE}/dependency/cmake/ --strip-components 1
         cp /data/llt/PrivateBuild_tools/config_cmake_x86.ini /data/llt/PrivateBuild_tools/config_cmake.ini
+        if [ -d "${WORKSPACE}/openGauss-third_party_binarylibs/buildtools/gcc14.3" ]; then
+            cp /data/llt/PrivateBuild_tools/config_cmake_x8614.ini /data/llt/PrivateBuild_tools/config_cmake.ini
+        fi
     fi
 }
 
@@ -167,10 +173,10 @@ function make_fastcheck_single() {
 }
 
 function main() {
-    prepare_deps
     download_source
     merge_source_code
     download_binarylibs
+    prepare_deps
     make_fastcheck_single
 }
 
