@@ -1,0 +1,50 @@
+name: Nightly-Version-Build_pipeline_openeuler2403_arm
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  pull_request_comment:
+    types:
+      - created
+    branches:
+      - master
+      - '**'
+    comments:
+      - '^\s*/build\s*$'
+  workflow_dispatch:
+
+env:
+  branch: master
+  pkg_type: release
+  obs_ak: ${{ secrets.OBS_ARCHIVETEST_AK }}
+  obs_sk: ${{ secrets.OBS_ARCHIVETEST_SK }}
+
+stages:
+  build_case:
+    name: running build case
+    select: selected_by_default
+    jobs:
+      build_openeuler2403_arm:
+        name: openeuler2403_arm
+        timeout-minutes: 120
+        continue-on-error: true
+        runs-on: [self-hosted, server_arm, cpu=16]
+        container:
+          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:build-openeuler2403-arm-0.0.5
+          options: --user root
+        outputs:
+          result: ${{ steps.build_openeuler2403_arm.outputs.result }}
+        steps:
+          - name: build_openeuler2403_arm
+            id: build_openeuler2403_arm
+            run: |
+              export PKG_TYPE=${pkg_type}
+              export OBS_ARCHIVETEST_AK=${obs_ak}
+              export OBS_ARCHIVETEST_SK=${obs_sk}
+              sh /usr/local/bin/entrypoint.sh ${branch}
+              if [ "$?" == "0" ]; then
+                echo "result=0" >> "$ATOMGIT_OUTPUT"
+              else
+                echo "result=1" >> "$ATOMGIT_OUTPUT"
+                exit 1
+              fi
