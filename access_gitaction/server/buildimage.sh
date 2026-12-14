@@ -29,6 +29,11 @@ dockerfile=dockerfile_ss_hatest
 docker build -t ${docker_image_name} -f ./${dockerfile} .
 docker tag ${docker_image_name} swr.cn-north-4.myhuaweicloud.com/opengauss-ci/${docker_image_name}
 
+###lite
+docker_image_name=opengauss-ci-x86:lite-1.0.1
+dockerfile=dockerfile_lite
+docker build -t ${docker_image_name} -f ./${dockerfile} .
+docker tag ${docker_image_name} swr.cn-north-4.myhuaweicloud.com/opengauss-ci/${docker_image_name}
 
 ### x86 script
 
@@ -46,7 +51,7 @@ docker push swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:omins
 docker push swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:omupgrade-1.0.1
 docker push swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:ss-1.0.1
 docker push swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:ssha-1.0.1
-
+docker push swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:lite-1.0.1
 
 
 
