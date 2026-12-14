@@ -99,6 +99,8 @@ stages:
                 curl -O ${LINK_MASTER_PREFIX}/${FILENAME_OEL2203_ARM}
                 curl -O ${LINK_MASTER_PREFIX}/${FILENAME_OEL2403_X86}
                 curl -O ${LINK_MASTER_PREFIX}/${FILENAME_OEL2403_ARM}
+                cd /mnt/3rd/         
+                ls * 
               elif [ "${MERGE_REQUEST_NOTE}" == "/sync-deps" ]; then
                 mkdir -p /mnt/3rd/ombase/
                 cd /mnt/3rd/ombase/
@@ -129,7 +131,8 @@ stages:
                 rm * -rf
                 curl -O ${OBS_TOOLS_ARM}
                 curl -O ${OBS_TOOLS_X86}
-                ls /mnt/3rd/
+                cd /mnt/3rd/         
+                ls * 
               else
                 echo "------- not kown note [${MERGE_REQUEST_NOTE}] --- skip -------"
               fi

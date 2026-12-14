@@ -139,6 +139,11 @@ function download_binarylibs() {
     else
         echo "ERROR: $gitcodeTargetBranch branch not found"
     fi
+
+    if [ "${gitcodePullRequestIid}" == "10353" ]; then
+        binarylibs_full=/mnt/3rd/upgrade1214/${binarylibs_file}.tar.gz
+    fi
+    
     set +e
     cp ${binarylibs_full} ${WORKSPACE}/openGauss-third_party_binarylibs.tar.gz
     #wget https://download-opengauss.osinfra.cn/archive_test/7.0.0/binarylibs/${binarylibs_file}.tar.gz -O ${WORKSPACE}/openGauss-third_party_binarylibs.tar.gz -q
