@@ -1,11 +1,11 @@
 #!/bin/bash
 
-yum install -y bzip2 bzip2-devel curl libaio libaio-devel flex bison ncurses-devel glibc-devel patch dkms readline-devel \
-which git libtool-ltdl-devel autoconf libtool python3 python3-devel python openssl-devel gcc-c++ make hostname iproute dos2unix wget
+#yum install -y bzip2 bzip2-devel curl libaio libaio-devel flex bison ncurses-devel glibc-devel patch dkms readline-devel \
+#which git libtool-ltdl-devel autoconf libtool python3 python3-devel python openssl-devel gcc-c++ make hostname iproute dos2unix wget
 
-yum install libzstd xerces-c xerces-c-devel krb5-devel.aarch64 krb5.aarch64 openeuler-lsb.aarch64 zlib.aarch64 zlib-devel.aarch64 openblas lapack openblas-devel openblas openblas-devel -y
+#yum install libzstd xerces-c xerces-c-devel krb5-devel.aarch64 krb5.aarch64 openeuler-lsb.aarch64 zlib.aarch64 zlib-devel.aarch64 openblas lapack openblas-devel openblas openblas-devel -y
 
-yum install jemalloc-devel libcgroup-devel libcurl-devel libedit-devel libxml2-devel lz4-devel numactl-devel unixODBC-devel zstd zstd-devel java-1.8.0-openjdk-devel openssl-devel -y
+#yum install jemalloc-devel libcgroup-devel libcurl-devel libedit-devel libxml2-devel lz4-devel numactl-devel unixODBC-devel zstd zstd-devel java-1.8.0-openjdk-devel openssl-devel -y
 
 # build type
 export WORKSPACE=/usr1/build/workspace
@@ -128,6 +128,12 @@ function download_source() {
     download_from_gitcode ${plugin_repo} ${repo_branch} plugins
     cd plugins
     cd ${opengauss_source}
+    # 回退 openGauss-server 到 Plugin 仓 contrib/dolphin/sync-plugin.md 中记录的 commitid
+    server_commit=$(tr -d '[:space:]' < ${opengauss_source}/plugins/contrib/dolphin/sync-plugin.md)
+    cd ${opengauss_source}/server
+    git checkout ${server_commit}
+    cd ${opengauss_source}
+
     download_from_gitcode ${cm_restapi_repo} ${repo_branch} cm_restapi
     download_from_gitcode ${dss_repo} ${repo_branch} DSS
     download_from_gitcode ${dms_repo} ${repo_branch} DMS
@@ -247,7 +253,7 @@ copy_tools
 
 download_source
 
-prepare_plugins
+#prepare_plugins
 
 prepare_tools
 
