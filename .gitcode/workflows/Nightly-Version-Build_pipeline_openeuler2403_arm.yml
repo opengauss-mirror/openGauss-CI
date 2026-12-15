@@ -13,6 +13,10 @@ on:
       - '^\s*/build\s*$'
   workflow_dispatch:
 
+permissions:
+  repository: read
+  id-token: write
+
 env:
   branch: master
   pkg_type: release
@@ -48,3 +52,40 @@ stages:
                 echo "result=1" >> "$ATOMGIT_OUTPUT"
                 exit 1
               fi
+  Test_openGauss:
+    name: Test_openGauss
+    select: selected_by_default
+    jobs:
+      Test_openGauss:
+        name: Test_openGauss
+        needs: build_openeuler2403_arm
+        if: ${{ jobs.build_openeuler2403_arm.outputs.result == '0' }}
+        timeout-minutes: 120
+        runs-on: [self-hosted, server_arm, cpu=16]
+        container:
+          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:build-openeuler2403-arm-0.0.6
+          options: --user root
+        steps:
+          - name: checkout
+            uses: checkout
+          - name: Test_openGauss
+            run: |
+              set +e
+              python3 .gitcode/scripts/test_openGauss.py --repo-branch "${branch}"
+              rc=$?
+              set -e
+              now_time_day=$(cat report_date.txt)
+              if [ ! -f "metadata_${now_time_day}.xml" ] || [ ! -f "test_results_${now_time_day}.xml" ]; then
+                echo "未生成测试报告"
+                exit 1
+              fi
+              mv "metadata_${now_time_day}.xml" /tmp/metadata_openGauss.xml
+              mv "test_results_${now_time_day}.xml" /tmp/test_results_openGauss.xml
+              exit $rc
+          - name: openlibing-upload-reports-style
+            if: always()
+            uses: openlibing/test-action/upload-reports@v1.0.7
+            with:
+              files: >
+                /tmp/metadata_openGauss.xml
+                /tmp/test_results_openGauss.xml
