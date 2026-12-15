@@ -25,7 +25,7 @@ stages:
     select: selected_by_default
     jobs:
       build_openeuler2403_arm:
-        name: openeuler2403_arm
+        name: Build_openeuler2403_arm
         timeout-minutes: 120
         continue-on-error: true
         runs-on: [self-hosted, server_arm, cpu=16]
