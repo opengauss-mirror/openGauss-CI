@@ -1,4 +1,4 @@
-name: Nightly-Version-Build_pipeline_openeuler2403_arm
+name: Nightly-CI-Version-pipeline_openeuler2403_arm
 
 on:
   schedule:
