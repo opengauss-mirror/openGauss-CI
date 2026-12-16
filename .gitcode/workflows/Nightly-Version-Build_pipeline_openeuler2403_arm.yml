@@ -58,7 +58,6 @@ stages:
     jobs:
       Test_openGauss:
         name: Test_openGauss
-        needs: build_openeuler2403_arm
         if: ${{ jobs.build_openeuler2403_arm.outputs.result == '0' }}
         timeout-minutes: 120
         runs-on: [self-hosted, server_arm, cpu=16]
