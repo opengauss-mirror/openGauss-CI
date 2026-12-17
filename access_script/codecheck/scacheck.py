@@ -140,7 +140,7 @@ class Sca(object):
                         print(f"SCA_STATE:{state}")
                         break
                     elif state == 'scanning':
-                        expire_time = expire_time + 20
+                        expire_time = expire_time + 10
                         continue
                     elif state == 'failure':
                         print(f"SCA_STATE:{state}")
