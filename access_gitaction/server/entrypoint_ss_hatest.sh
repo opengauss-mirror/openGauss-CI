@@ -40,6 +40,11 @@ if [[ ! -d $WORKSPACE ]]; then
     mkdir -p $WORKSPACE
 fi
 
+is_update_third_party_binarylibs=0
+if [ "${gitcodePullRequestIid}" == "10353" ]; then
+	is_update_third_party_binarylibs=1
+fi
+
 function prepare_deps() {
     mkdir -p ${WORKSPACE}/dependency/cmake
 
@@ -95,6 +100,15 @@ function get_dep_branch() {
         dss_branch=$gitcodeTargetBranch
         dms_branch=$gitcodeTargetBranch
     fi
+
+	if [ ${is_update_third_party_binarylibs} -eq 1 ]; then
+		cbb_repo=https://gitcode.com/wang4721/CBB.git
+		cbb_branch=gcc14-adapt
+		dss_repo=https://gitcode.com/wang4721/DSS.git
+		dss_branch=gcc14-adapt
+		dms_repo=https://gitcode.com/wang4721/DMS.git
+		dms_branch=gcc14-adapt
+	fi
 }
 
 function download_source() {
@@ -183,7 +197,7 @@ function download_binarylibs() {
         echo "ERROR: $gitcodeTargetBranch branch not found"
     fi
 
-    if [ "${gitcodePullRequestIid}" == "10353" ]; then
+    if [ "${is_update_third_party_binarylibs}" -eq 1 ]; then
         binarylibs_full=/mnt/3rd/upgrade1214/${binarylibs_file}.tar.gz
     fi
 
@@ -206,6 +220,12 @@ function get_ddes_commit_id() {
         echo "ERROR: not fount ddes commit id"
         exit 1
     fi
+	
+	if [ ${is_update_third_party_binarylibs} -eq 1 ]; then
+		dms_commit_id=HEAD
+		dss_commit_id=HEAD
+		cbb_commit_id=HEAD
+	fi
 }
 
 function compile_deps() {

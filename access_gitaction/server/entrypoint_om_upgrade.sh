@@ -76,8 +76,8 @@ function download_source() {
     cd ${WORKSPACE}
     download_source_from_gitcode ${openGaussServer_Http_Repo_Url} ${gitcodeTargetBranch} openGauss
     
-    if [[ "${gitcodePullRequestIid}" == "5986" || "${gitcodePullRequestIid}" == "5987" ]]; then
-    	download_source_from_gitcode "https://gitcode.com/zhang_xubo/openGauss-OM.git" fixver OM
+    if [[ "${gitcodePullRequestIid}" == "10353" || "${gitcodePullRequestIid}" == "5987" ]]; then
+    	download_source_from_gitcode "https://gitcode.com/wang4721/openGauss-OM.git" gcc14-adapt OM
     else
     	download_source_from_gitcode ${om_repo} ${gitcodeTargetBranch} OM
     
