@@ -31,7 +31,7 @@ stages:
       build_openeuler2403_arm:
         name: Build_openeuler2403_arm
         timeout-minutes: 120
-        continue-on-error: true
+        continue-on-error: false
         runs-on: [self-hosted, server_arm, cpu=16]
         container:
           image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:build-openeuler2403-arm-0.0.7
