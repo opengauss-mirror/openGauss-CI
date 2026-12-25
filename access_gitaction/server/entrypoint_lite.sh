@@ -132,9 +132,9 @@ function download_binarylibs() {
     elif [[ "$gitcodeTargetBranch"x = "7.0.0-RC1"x ]]; then
         binarylibs_full=/mnt/3rd/7.0.0-RC1/${binarylibs_file}.tar.gz
     elif [[ "$gitcodeTargetBranch"x = "7.0.0-RC2"x || "$gitcodeTargetBranch"x = "dev"x ]]; then
-        binarylibs_full=/mnt/3rd/master/${binarylibs_file}.tar.gz
-    elif [[ "$gitcodeTargetBranch"x = "7.0.0"x ]]; then
-        binarylibs_full=/mnt/3rd/master/${binarylibs_file}.tar.gz
+        binarylibs_full=/mnt/3rd/7.0.0/${binarylibs_file}.tar.gz
+    elif [[ "$gitcodeTargetBranch"x = "7.0.0"x || "$gitcodeTargetBranch"x = "poc700"x ]]; then
+        binarylibs_full=/mnt/3rd/7.0.0/${binarylibs_file}.tar.gz
     else
         echo "ERROR: $gitcodeTargetBranch branch not found"
     fi
@@ -145,7 +145,6 @@ function download_binarylibs() {
 
     set +e
     cp ${binarylibs_full} ${WORKSPACE}/openGauss-third_party_binarylibs.tar.gz
-    #wget https://download-opengauss.osinfra.cn/archive_test/7.0.0/binarylibs/${binarylibs_file}.tar.gz -O ${WORKSPACE}/openGauss-third_party_binarylibs.tar.gz -q
 
     cd ${WORKSPACE}
     mkdir -p ${WORKSPACE}/openGauss-third_party_binarylibs

@@ -37,7 +37,7 @@ CBB_BRANCH_FOR_600="6.0.6_DEV"
 DSS_BRANCH_FOR_600="6.0.6_DEV"
 DMS_BRANCH_FOR_600="6.0.6_DEV"
 
-if [[ "$gitcodeTargetBranch"x = "2.0.0"x || "$gitcodeTargetBranch"x = "3.0.0"x || "$gitcodeTargetBranch"x = "dev"x  || "$gitcodeTargetBranch"x = "iud_dev"x || "$gitcodeTargetBranch"x = "tp_poc"x || "$gitcodeTargetBranch"x = "datavec_poc"x ]]; then
+if [[ "$gitcodeTargetBranch"x = "2.0.0"x || "$gitcodeTargetBranch"x = "3.0.0"x || "$gitcodeTargetBranch"x = "dev"x  || "$gitcodeTargetBranch"x = "iud_dev"x || "$gitcodeTargetBranch"x = "tp_poc"x || "$gitcodeTargetBranch"x = "datavec_poc"x || "$gitcodeTargetBranch"x = "poc700"x ]]; then
     echo "skip $gitcodeTargetBranch branch gate"
     exit 0
 fi
@@ -188,9 +188,9 @@ function download_binarylibs() {
     elif [[ "$gitcodeTargetBranch"x = "7.0.0-RC1"x ]]; then
         binarylibs_full=/mnt/3rd/7.0.0-RC1/${binarylibs_file}.tar.gz
     elif [[ "$gitcodeTargetBranch"x = "7.0.0-RC2"x || "$gitcodeTargetBranch"x = "dev"x ]]; then
-        binarylibs_full=/mnt/3rd/master/${binarylibs_file}.tar.gz
-    elif [[ "$gitcodeTargetBranch"x = "7.0.0"x ]]; then
-        binarylibs_full=/mnt/3rd/master/${binarylibs_file}.tar.gz
+        binarylibs_full=/mnt/3rd/7.0.0/${binarylibs_file}.tar.gz
+    elif [[ "$gitcodeTargetBranch"x = "7.0.0"x || "$gitcodeTargetBranch"x = "poc700"x ]]; then
+        binarylibs_full=/mnt/3rd/7.0.0/${binarylibs_file}.tar.gz
     else
         echo "ERROR: $gitcodeTargetBranch branch not found"
     fi
