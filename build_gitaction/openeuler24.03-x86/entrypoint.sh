@@ -1,8 +1,8 @@
 #!/bin/bash
-yum install -y bzip2 bzip2-devel curl libaio libaio-devel flex bison ncurses-devel glibc-devel patch dkms readline-devel \
-which git libtool-ltdl-devel autoconf libtool python3 python3-devel python openssl-devel gcc-c++ make hostname iproute dos2unix
-yum install -y libzstd xerces-c xerces-c-devel krb5-devel.x86_64 krb5.x86_64 openeuler-lsb.x86_64 zlib.x86_64 zlib-devel.x86_64
-yum install jemalloc-devel libcgroup-devel libcurl-devel libedit-devel libxml2-devel lz4-devel numactl-devel unixODBC-devel zstd zstd-devel java-1.8.0-openjdk-devel openssl-devel openblas lapack openblas-devel openblas openblas-devel -y
+# yum install -y bzip2 bzip2-devel curl libaio libaio-devel flex bison ncurses-devel glibc-devel patch dkms readline-devel \
+# which git libtool-ltdl-devel autoconf libtool python3 python3-devel python openssl-devel gcc-c++ make hostname iproute dos2unix wget
+# yum install -y libzstd xerces-c xerces-c-devel krb5-devel.x86_64 krb5.x86_64 openeuler-lsb.x86_64 zlib.x86_64 zlib-devel.x86_64
+# yum install jemalloc-devel libcgroup-devel libcurl-devel libedit-devel libxml2-devel lz4-devel numactl-devel unixODBC-devel zstd zstd-devel java-1.8.0-openjdk-devel openssl-devel openblas lapack openblas-devel openblas openblas-devel -y
 
 # build type
 export WORKSPACE=/usr1/build/workspace
@@ -59,6 +59,8 @@ hcom4db_repo=https://gitcode.com/opengauss/hcom4db.git
 hcom4db_branch=master
 
 opengauss_source=${WORKSPACE}/openGauss
+
+obs_upload_path=obs://opengauss-test/archive_test/opengauss_dailybuild/master
 
 build_tools=/mnt/3rd
 function copy_tools() {
@@ -119,6 +121,12 @@ function download_source() {
     download_from_gitcode ${plugin_repo} ${repo_branch} plugins
     cd plugins
     cd ${opengauss_source}
+    # 回退 openGauss-server 到 Plugin 仓 contrib/dolphin/sync-plugin.md 中记录的 commitid
+    server_commit=$(tr -d '[:space:]' < ${opengauss_source}/plugins/contrib/dolphin/sync-plugin.md)
+    cd ${opengauss_source}/server
+    git checkout ${server_commit}
+    cd ${opengauss_source}
+    
     download_from_gitcode ${cm_restapi_repo} ${repo_branch} cm_restapi
     cd cm_restapi
     cd ${opengauss_source}
@@ -202,6 +210,36 @@ function prepare_tools() {
     export LD_LIBRARY_PATH=/scws/lib/:$LD_LIBRARY_PATH    
 }
 
+function load_obs() {
+    echo "build opengauss finished......"
+    echo "show build files......"
+    ls -l ${VOLUME_PATH}
+    
+    (
+        cd ${VOLUME_PATH}
+        package_list=$(ls *.tar.gz | grep "openGauss" | xargs -n 1 basename)
+        for package_name in ${package_list[@]};
+        do
+            sha256sum -b $package_name > $package_name.sha256
+        done
+    )
+
+    mkdir /obs
+    cd /obs
+    cp ${build_tools}/obstools/obsutil_linux_amd64.tar.gz .
+    tar -zxvf obsutil_linux_amd64.tar.gz -C . --strip-components=1
+    ls -l 
+    chmod 777 obsutil
+    ./obsutil config -i=${OBS_ARCHIVETEST_AK} -k=${OBS_ARCHIVETEST_SK} -e=obs.ap-southeast-1.myhuaweicloud.com
+    ./obsutil mkdir ${obs_upload_path}/openEuler24.03 -e obs.ap-southeast-1.myhuaweicloud.com
+    ./obsutil mkdir ${obs_upload_path}/openEuler24.03/x86 -e obs.ap-southeast-1.myhuaweicloud.com
+    obs_util_bin=$(pwd)/obsutil
+    cd ${VOLUME_PATH}
+    for file in *; do
+        ${obs_util_bin} cp -f ${file} ${obs_upload_path}/openEuler24.03/x86/ -e obs.ap-southeast-1.myhuaweicloud.com
+    done
+}
+
 echo "build opengauss entry"
 
 start_time=$(date +'%F %H:%M:%S')
@@ -210,7 +248,7 @@ copy_tools
 
 download_source
 
-prepare_plugins
+#prepare_plugins
 
 prepare_tools
 
@@ -229,6 +267,8 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 mv ${opengauss_source}/server_lite/output/* ${VOLUME_PATH}/
+
+load_obs
 
 # OUT_PUT_PATH:/usr1/gauss_jenkins/jenkins/workspace/output/compile/release,TARGET_PKG_NAME:openGauss_3.0.1_PACKAGES_RELEASE.tar.gz
 # PKG_TYPE release/debug/memcheck

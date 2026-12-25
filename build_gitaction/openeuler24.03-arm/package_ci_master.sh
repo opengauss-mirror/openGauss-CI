@@ -202,7 +202,7 @@ function compile_ddes_deps() {
     cd ${workspace}/openGauss/DCF
     export PLAT_FORM_STR=$(sh ${omPkgPath}/build/get_PlatForm_str.sh)
     cd build/linux/opengauss
-    if [ ${pkg_type} = Debug || ${pkg_type} = Release ]; then
+    if [[ ${pkg_type} = Debug || ${pkg_type} = Release ]]; then
         sh -x build.sh -3rd ${openGauss3rdbinarylibs} -m ${pkg_type} -t cmake
     else
         echo "skip building dcf"
@@ -212,7 +212,7 @@ function compile_ddes_deps() {
     cd ${workspace}/openGauss/DCC
     export PLAT_FORM_STR=$(sh ${omPkgPath}/build/get_PlatForm_str.sh)
     cd build/linux/opengauss
-    if [ ${pkg_type} = Debug || ${pkg_type} = Release ]; then
+    if [[ ${pkg_type} = Debug || ${pkg_type} = Release ]]; then
         sh -x build.sh -3rd ${openGauss3rdbinarylibs} -m ${pkg_type} -t cmake
     else
         echo "skip building dcc"
@@ -288,91 +288,25 @@ function compile() {
     #sed -i 's/make install -sj 8/make install -sj 6 /g' mpp_package.sh
 
     # 编译
-    if [ -n "$bepkit_type" ]; then
-        with_bepkit="-bepkit $bepkit_type"
-    fi
+    compile_rst=0
     case $compile_type in
         debug)
-            compile_command="sh build.sh -m debug -3rd ${openGauss3rdbinarylibs} -pkg --cmake"
-            log "info" "exec: $compile_command"
-            $compile_command | tee $compile_log
+            sh build.sh -m debug -3rd ${openGauss3rdbinarylibs} -pkg --cmake
+            compile_rst=$?
             ;;
         release)
-            compile_command="sh build.sh -m release -3rd ${openGauss3rdbinarylibs} -pkg --cmake"
-            log "info" "exec: $compile_command"
-            $compile_command | tee $compile_log
+            sh build.sh -m release -3rd ${openGauss3rdbinarylibs} -pkg --cmake
+            compile_rst=$?
             ;;
         memcheck)
-            # low cpu version,without optimized,like arm
-            compile_command="sh build.sh -m memcheck -3rd ${openGauss3rdbinarylibs} -pkg --cmake"
-            log "info" "exec: $compile_command"
-	    #tsdb重复编译输入y清理build文件夹
-            echo "y" | $compile_command | tee $compile_log
+            sh build.sh -m memcheck -3rd ${openGauss3rdbinarylibs} -pkg --cmake
+            compile_rst=$?
             ;;
     esac
-    # 判断是否编译成功
-    if [ -f $compile_log ]; then
-        # 值为1表示编译成功
-        is_make_install_success=$(cat $compile_log makemppdb_pkg.log | grep "installation complete" | wc -l)
-        if [ "$is_make_install_success" != 0 ]; then
-            MakeStatus="success"
-            MakeStatusnum=1
-        elif [ "$is_make_install_success" = 0 ]; then
-            MakeStatus="fail"
-            MakeStatusnum=0
-            log 'error' 'compile openGauss package failed'
-#             exit 1
-        fi
-    fi
-    # if [ -f ${serverPkgPath}/makemppdb_pkg.log ]; then
-    #     warningnum=$(grep -i 'warning:' ${serverPkgPath}/makemppdb_pkg.log | wc -l)
-    #     if [ $warningnum -gt 0 ]; then
-    #         grep -in 'warning:' ${serverPkgPath}/makemppdb_pkg.log > current_warning_${compile_type}.log
-    #     else
-    #         echo > current_warning_${compile_type}.log
-    #     fi
-    #     errornum=$(grep -i 'error:' ${serverPkgPath}/makemppdb_pkg.log | wc -l)
-    #     if [ $errornum -gt 0 ]; then
-    #         grep -in 'error:' ${serverPkgPath}/makemppdb_pkg.log > current_error_${compile_type}.log
-    #     else
-    #         echo > current_error_${compile_type}.log
-    #     fi
-    # fi
 
-    # # 打包
-    # case $compile_type in
-    #     debug)
-    #         compile_command="./package_opengauss.sh -m debug -3rd ${openGauss3rdbinarylibs}"
-    #         log "info" "exec: $compile_command"
-    #         $compile_command | tee $package_log
-    #         ;;
-    #     release)
-    #         compile_command="./package_opengauss.sh -m release -3rd ${openGauss3rdbinarylibs}"
-    #         log "info" "exec: $compile_command"
-    #         $compile_command | tee $package_log
-    #         ;;
-    #     memcheck)
-    #         # low cpu version,without optimized,like arm
-    #         compile_command="./package_opengauss.sh -m memcheck -3rd ${openGauss3rdbinarylibs}"
-    #         log "info" "exec: $compile_command"
-    #         $compile_command | tee $package_log
-    #         ;;
-    # esac
-    # 判断是否打包成功
-    if [ -f $package_log ]; then
-        # 值为1表示编译成功
-        is_package_success=$(cat $package_log | grep "all packages has finished" | wc -l)
-        if [ "$is_package_success" != 0 ]; then
-            MakeStatus="success"
-            MakeStatusnum=1
-        elif [ "$is_package_success" = 0 ]; then
-            MakeStatus="fail"
-            MakeStatusnum=0
-            log 'error' 'package openGauss failed'
-            exit 1
-        fi
+    if [ "$compile_rst" -ne 0 ]; then
+        exit 1
     fi
-
 
     localIP=$(hostname -i | grep -E -o "([0-9]{1,3}[\.]){3}[0-9]{1,3}")
     localIP=${LocalIP//127\.0\.0\.1/}

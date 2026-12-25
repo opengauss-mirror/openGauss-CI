@@ -1,12 +1,12 @@
 #!/bin/bash
 
-yum install -y bzip2 bzip2-devel curl libaio libaio-devel flex bison ncurses-devel glibc-devel patch dkms readline-devel \
-which git libtool-ltdl-devel autoconf libtool python3 python3-devel python openssl-devel gcc-c++ make hostname iproute dos2unix wget
+#yum install -y bzip2 bzip2-devel curl libaio libaio-devel flex bison ncurses-devel glibc-devel patch dkms readline-devel \
+#which git libtool-ltdl-devel autoconf libtool python3 python3-devel python openssl-devel gcc-c++ make hostname iproute dos2unix wget
 
-yum install epel-release.noarch openblas lapack openblas-devel -y
-yum install -y libzstd.x86_64  xerces-c xerces-c-devel openblas openblas-devel
+#yum install epel-release.noarch openblas lapack openblas-devel -y
+#yum install -y libzstd.x86_64  xerces-c xerces-c-devel openblas openblas-devel
 
-yum install libcgroup-devel libcurl-devel libedit-devel libxml2-devel lz4-devel numactl-devel unixODBC-devel zstd zstd-devel java-1.8.0-openjdk-devel openssl-devel -y
+#yum install libcgroup-devel libcurl-devel libedit-devel libxml2-devel lz4-devel numactl-devel unixODBC-devel zstd zstd-devel java-1.8.0-openjdk-devel openssl-devel -y
 
  #i=0
  #while ((i < 50000))
@@ -136,6 +136,12 @@ function download_source() {
     cd plugins
 #    git reset 676001064f8565afb3c1542e4561e21256c9747c --hard
     cd ${opengauss_source}
+    # 回退 openGauss-server 到 Plugin 仓 contrib/dolphin/sync-plugin.md 中记录的 commitid
+    server_commit=$(tr -d '[:space:]' < ${opengauss_source}/plugins/contrib/dolphin/sync-plugin.md)
+    cd ${opengauss_source}/server
+    git checkout ${server_commit}
+    cd ${opengauss_source}
+    
     download_from_gitcode ${cm_restapi_repo} ${repo_branch} cm_restapi
     cd ${opengauss_source}
     download_from_gitcode ${dss_repo} ${repo_branch} DSS
@@ -234,18 +240,19 @@ function load_obs() {
         done
     )
 
-    mkdir obs
-    cd obs
-    wget https://obs-community.obs.cn-north-1.myhuaweicloud.com/obsutil/current/obsutil_linux_arm64.tar.gz
-    tar -zxvf obsutil_linux_arm64.tar.gz -C . --strip-components=1
+    mkdir /obs
+    cd /obs
+    cp ${build_tools}/obstools/obsutil_linux_amd64.tar.gz .
+    tar -zxvf obsutil_linux_amd64.tar.gz -C . --strip-components=1
+    ls -l 
     chmod 777 obsutil
     ./obsutil config -i=${OBS_ARCHIVETEST_AK} -k=${OBS_ARCHIVETEST_SK} -e=obs.ap-southeast-1.myhuaweicloud.com
-    ./obsutil mkdir ${obs_upload_path}/openEuler24.03 -e obs.ap-southeast-1.myhuaweicloud.com
-    ./obsutil mkdir ${obs_upload_path}/openEuler24.03/arm -e obs.ap-southeast-1.myhuaweicloud.com
+    ./obsutil mkdir ${obs_upload_path}/CentOS7 -e obs.ap-southeast-1.myhuaweicloud.com
+    ./obsutil mkdir ${obs_upload_path}/CentOS7/x86 -e obs.ap-southeast-1.myhuaweicloud.com
     obs_util_bin=$(pwd)/obsutil
     cd ${VOLUME_PATH}
     for file in *; do
-        ${obs_util_bin} cp -f ${file} ${obs_upload_path}/openEuler24.03/arm/ -e obs.ap-southeast-1.myhuaweicloud.com
+        ${obs_util_bin} cp -f ${file} ${obs_upload_path}/CentOS7/x86/ -e obs.ap-southeast-1.myhuaweicloud.com
     done
 }
 
@@ -257,7 +264,7 @@ copy_tools
 
 download_source
 
-prepare_plugins
+#prepare_plugins
 
 prepare_tools
 

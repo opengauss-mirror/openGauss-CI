@@ -5,7 +5,10 @@ ENV LANG en_US.utf8
 
 RUN set -eux; \
     yum install -y bzip2 bzip2-devel curl libaio libaio-devel flex bison ncurses-devel glibc-devel patch dkms readline-devel \
-    which git libtool-ltdl-devel autoconf libtool python3 python3-devel python python-devel openssl-devel gcc-c++ make hostname iproute dos2unix --nogpgcheck && \
+    libzstd xerces-c xerces-c-devel openblas lapack openblas-devel \
+    jemalloc-devel libcgroup-devel libcurl-devel libedit-devel libxml2-devel lz4-devel numactl-devel \
+    unixODBC-devel zstd zstd-devel java-1.8.0-openjdk-devel openssl-devel \
+    which git libtool-ltdl-devel autoconf libtool python3 python3-devel python python-devel gcc-c++ make hostname iproute dos2unix wget --nogpgcheck && \
     mkdir -p /usr1/build/workspace/ && \
     ln -s /usr/lib/dkms/lsb_release /usr/bin/lsb_release && \
     mkdir /usr1/build/workspace/volume && mkdir /usr1/build/workspace/openGauss && mkdir /usr1/build/workspace/result && \
