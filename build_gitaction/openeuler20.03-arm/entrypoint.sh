@@ -124,15 +124,14 @@ function download_source() {
     cd server_lite
     cd ${opengauss_source}
     download_from_gitcode ${plugin_repo} ${repo_branch} plugins
-    cd plugins
    # git reset c436004 --hard
-    cd ${opengauss_source}
     # 回退 openGauss-server 到 Plugin 仓 contrib/dolphin/sync-plugin.md 中记录的 commitid
     server_commit=$(tr -d '[:space:]' < ${opengauss_source}/plugins/contrib/dolphin/sync-plugin.md)
     cd ${opengauss_source}/server
     git checkout ${server_commit}
-    cd ${opengauss_source}
+    echo "server_commit: ${server_commit}"
 
+    cd ${opengauss_source}
     download_from_gitcode ${cm_restapi_repo} ${repo_branch} cm_restapi
     cd cm_restapi
     cd ${opengauss_source}
