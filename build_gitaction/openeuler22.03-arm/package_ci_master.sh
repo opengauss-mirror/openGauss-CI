@@ -190,8 +190,8 @@ function compile_ddes_deps() {
         pkg_type=Release
     fi
     #prepare hcom4db
-    cd ${workspace}/openGauss/hcom4db
-    sh -x build.sh -3rd ${openGauss3rdbinarylibs} -m ${pkg_type}
+    # cd ${workspace}/openGauss/hcom4db
+    # sh -x build.sh -3rd ${openGauss3rdbinarylibs} -m ${pkg_type}
     cd ${workspace}/openGauss/CBB
     if [[ -n $cbb_commit_id ]];then
       git checkout ${cbb_commit_id}
@@ -379,7 +379,7 @@ function compile() {
     if [  $gcc_version = "gcc7.3" ];then
         sh build.sh -3rd ${openGauss3rdbinarylibs} -m ${compile_type} --pkg
     else
-        sh build.sh -3rd ${openGauss3rdbinarylibs} -m ${compile_type} --pkg --gcc 10.3
+        sh build.sh -3rd ${openGauss3rdbinarylibs} -m ${compile_type} --pkg --gcc 14.3
     fi
     cd ${CMPkgPath}/output
     if [ $(ls *.tar.gz | wc -l) == 0 ]; then

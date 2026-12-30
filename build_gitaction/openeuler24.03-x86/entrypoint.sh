@@ -16,7 +16,7 @@ export VOLUME_PATH=/usr1/build/workspace/volume
 #docker run传递参数
 repo_branch=$1
 
-export gcc_version=gcc10.3
+export gcc_version=gcc14.3
 if [ $repo_branch = "5.0.0" ]; then
     export PKG_VERSION=5.0.1
     export gcc_version=gcc7.3
