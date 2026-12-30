@@ -1,4 +1,4 @@
-name: Nightly-build_openeuler2403_x86
+name: openeuler2403_x86
 
 on:
   schedule:
@@ -30,7 +30,7 @@ stages:
         continue-on-error: false
         runs-on: [self-hosted, server_x86, cpu=16]
         container:
-          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:build-openeuler2403-x86-1.0.0
+          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:build-openeuler2403-x86-0.0.6
           options: --user root
         outputs:
           result: ${{ steps.build_openeuler2403_x86.outputs.result }}
