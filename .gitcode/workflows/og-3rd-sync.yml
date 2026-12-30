@@ -15,6 +15,7 @@ on:
       - '^\s*/check-3rd\s*$'
       - '^\s*/sync-3rd-buildtools\s*$'
       - '^\s*/sync-obstools\s*$'
+      - '^\s*/sync-3rd-new-master\s*$'
   workflow_dispatch:
 
 permissions:
@@ -49,6 +50,14 @@ env:
   OPENEULER_REPO: https://download-opengauss.osinfra.cn/archive_test/tools/build_3rd/openEuler_aarch64.repo
   OBS_TOOLS_ARM: https://obs-community-intl.obs.ap-southeast-1.myhuaweicloud.com/obsutil/current/obsutil_linux_arm64.tar.gz
   OBS_TOOLS_X86: https://obs-community-intl.obs.ap-southeast-1.myhuaweicloud.com/obsutil/current/obsutil_linux_amd64.tar.gz
+  3RD_2003_ARM: https://download-opengauss.osinfra.cn/archive_test/8.0.0-RC1/binarylibs/openGauss-third_party_binarylibs_openEuler_arm.tar.gz
+  3RD_2003_X86: https://download-opengauss.osinfra.cn/archive_test/8.0.0-RC1/binarylibs/openGauss-third_party_binarylibs_openEuler_x86_64.tar.gz
+  3RD_CENTOS_X86: https://download-opengauss.osinfra.cn/archive_test/8.0.0-RC1/binarylibs/openGauss-third_party_binarylibs_Centos7.6_x86_64.tar.gz
+  3RD_2203_ARM: https://download-opengauss.osinfra.cn/archive_test/8.0.0-RC1/binarylibs/openGauss-third_party_binarylibs_openEuler_2203_arm.tar.gz
+  3RD_2203_X86: https://download-opengauss.osinfra.cn/archive_test/8.0.0-RC1/binarylibs/openGauss-third_party_binarylibs_openEuler_2203_x86_64.tar.gz
+  3RD_2403_ARM: https://download-opengauss.osinfra.cn/archive_test/8.0.0-RC1/binarylibs/openGauss-third_party_binarylibs_openEuler_2403_arm.tar.gz
+  3RD_2403_X86: https://download-opengauss.osinfra.cn/archive_test/8.0.0-RC1/binarylibs/openGauss-third_party_binarylibs_openEuler_2403_x86_64.tar.gz 
+
 
 stages:
   sync:
@@ -131,6 +140,19 @@ stages:
                 rm * -rf
                 curl -O ${OBS_TOOLS_ARM}
                 curl -O ${OBS_TOOLS_X86}
+                cd /mnt/3rd/         
+                ls * 
+              elif [ "${MERGE_REQUEST_NOTE}" == "/sync-3rd-new-master" ]; then
+                mkdir -p /mnt/3rd/master/
+                cd /mnt/3rd/master/
+                rm * -rf
+                curl -O ${3RD_2003_ARM}
+                curl -O ${3RD_2003_X86}
+                curl -O ${3RD_CENTOS_X86}
+                curl -O ${3RD_2203_ARM}
+                curl -O ${3RD_2203_X86}
+                curl -O ${3RD_2403_ARM}
+                curl -O ${3RD_2403_X86}
                 cd /mnt/3rd/         
                 ls * 
               else

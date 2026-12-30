@@ -25,7 +25,7 @@ stages:
     select: selected_by_default
     jobs:
       build_centos_x86:
-        name: Build_centos_x86
+        name: centos_x86
         timeout-minutes: 120
         continue-on-error: false
         runs-on: [self-hosted, server_x86, cpu=16]
