@@ -30,7 +30,7 @@ stages:
         continue-on-error: false
         runs-on: [self-hosted, server_x86, cpu=16]
         container:
-          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:build-centos-x86-0.0.6
+          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:build-centos-x86-0.0.8
           options: --user root
         outputs:
           result: ${{ steps.build_centos_x86.outputs.result }}

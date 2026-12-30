@@ -378,7 +378,7 @@ function compile() {
     if [  $gcc_version = "gcc7.3" ];then
         sh build.sh -3rd ${openGauss3rdbinarylibs} -m ${compile_type} --pkg
     else
-        sh build.sh -3rd ${openGauss3rdbinarylibs} -m ${compile_type} --pkg --gcc 10.3
+        sh build.sh -3rd ${openGauss3rdbinarylibs} -m ${compile_type} --pkg --gcc 14.3
     fi
     cd ${CMPkgPath}/output
     if [ $(ls *.tar.gz | wc -l) == 0 ]; then
