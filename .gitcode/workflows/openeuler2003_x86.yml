@@ -1,8 +1,8 @@
-name: centos_x86
+name: openeuler2003_x86
 
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "0 2 * * *"
   pull_request_comment:
     types:
       - created
@@ -24,19 +24,19 @@ stages:
     name: running build case
     select: selected_by_default
     jobs:
-      build_centos_x86:
-        name: centos_x86
+      build_openeuler2003_x86:
+        name: openeuler2003_x86
         timeout-minutes: 120
         continue-on-error: false
         runs-on: [self-hosted, server_x86, cpu=16]
         container:
-          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:build-centos-x86-0.0.8
+          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:build-openeuler2003-x86-0.1.0
           options: --user root
         outputs:
-          result: ${{ steps.build_centos_x86.outputs.result }}
+          result: ${{ steps.build_openeuler2003_x86.outputs.result }}
         steps:
-          - name: build_centos_x86
-            id: build_centos_x86
+          - name: build_openeuler2003_x86
+            id: build_openeuler2003_x86
             run: |
               export PKG_TYPE=${pkg_type}
               export OBS_ARCHIVETEST_AK=${obs_ak}
@@ -48,4 +48,3 @@ stages:
                 echo "result=1" >> "$ATOMGIT_OUTPUT"
                 exit 1
               fi
-
