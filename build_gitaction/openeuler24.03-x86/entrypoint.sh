@@ -120,10 +120,10 @@ function download_source() {
   #  cd ${opengauss_source}
     download_from_gitcode ${plugin_repo} ${repo_branch} plugins
     # 回退 openGauss-server 到 Plugin 仓 contrib/dolphin/sync-plugin.md 中记录的 commitid
-    server_commit=$(tr -d '[:space:]' < ${opengauss_source}/plugins/contrib/dolphin/sync-plugin.md)
-    cd ${opengauss_source}/server
-    git checkout ${server_commit}
-    echo "server_commit: ${server_commit}"
+    # server_commit=$(tr -d '[:space:]' < ${opengauss_source}/plugins/contrib/dolphin/sync-plugin.md)
+    # cd ${opengauss_source}/server
+    # git checkout ${server_commit}
+    # echo "server_commit: ${server_commit}"
     
     cd ${opengauss_source}
     download_from_gitcode ${cm_restapi_repo} ${repo_branch} cm_restapi
