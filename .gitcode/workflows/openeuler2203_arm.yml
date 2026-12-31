@@ -1,8 +1,8 @@
-name: openeuler2403_x86
+name: openeuler2203_arm
 
 on:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "0 3 * * *"
   pull_request_comment:
     types:
       - created
@@ -24,19 +24,19 @@ stages:
     name: running build case
     select: selected_by_default
     jobs:
-      build_openeuler2403_x86:
-        name: openeuler2403_x86
+      build_openeuler2203_arm:
+        name: openeuler2203_arm
         timeout-minutes: 120
         continue-on-error: false
-        runs-on: [self-hosted, server_x86, cpu=16]
+        runs-on: [self-hosted, server_arm, cpu=16]
         container:
-          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:build-openeuler2403-x86-0.0.6
+          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:build-openeuler2203-arm-0.1.0
           options: --user root
         outputs:
-          result: ${{ steps.build_openeuler2403_x86.outputs.result }}
+          result: ${{ steps.build_openeuler2203_arm.outputs.result }}
         steps:
-          - name: build_openeuler2403_x86
-            id: build_openeuler2403_x86
+          - name: build_openeuler2203_arm
+            id: build_openeuler2203_arm
             run: |
               export PKG_TYPE=${pkg_type}
               export OBS_ARCHIVETEST_AK=${obs_ak}

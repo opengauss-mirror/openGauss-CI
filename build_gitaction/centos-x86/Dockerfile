@@ -11,7 +11,7 @@ RUN set -eux; \
     libzstd.x86_64 xerces-c xerces-c-devel libcgroup-devel libcurl-devel libedit-devel libxml2-devel \
     lz4-devel numactl-devel unixODBC-devel zstd zstd-devel java-1.8.0-openjdk-devel \
     which libtool-ltdl-devel autoconf python3 python3-devel gcc-c++ \
-    python make hostname iproute wget && \
+    python make hostname iproute wget perl-IPC-Cmd && \
     mkdir -p /usr1/build/workspace/ && \
     mkdir /usr1/build/workspace/volume && mkdir /usr1/build/workspace/openGauss && mkdir /usr1/build/workspace/result && \
     mkdir /usr1/build/workspace/dependency && \

@@ -1,4 +1,4 @@
-name: openeuler2003_x86
+name: openeuler2003_arm
 
 on:
   schedule:
@@ -24,19 +24,19 @@ stages:
     name: running build case
     select: selected_by_default
     jobs:
-      build_openeuler2003_x86:
-        name: openeuler2003_x86
+      build_openeuler2003_arm:
+        name: openeuler2003_arm
         timeout-minutes: 120
         continue-on-error: false
-        runs-on: [self-hosted, server_x86, cpu=16]
+        runs-on: [self-hosted, server_arm, cpu=16]
         container:
-          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-x86:build-openeuler2003-x86-0.0.6
+          image: swr.cn-north-4.myhuaweicloud.com/opengauss-ci/opengauss-ci-arm:build-openeuler2003-arm-0.1.0
           options: --user root
         outputs:
-          result: ${{ steps.build_openeuler2003_x86.outputs.result }}
+          result: ${{ steps.build_openeuler2003_arm.outputs.result }}
         steps:
-          - name: build_openeuler2003_x86
-            id: build_openeuler2003_x86
+          - name: build_openeuler2003_arm
+            id: build_openeuler2003_arm
             run: |
               export PKG_TYPE=${pkg_type}
               export OBS_ARCHIVETEST_AK=${obs_ak}

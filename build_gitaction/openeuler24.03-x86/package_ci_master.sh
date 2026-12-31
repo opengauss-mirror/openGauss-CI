@@ -190,8 +190,8 @@ function compile_ddes_deps() {
         pkg_type=Release
     fi
     #prepare hcom4db
-    # cd ${workspace}/openGauss/hcom4db
-    # sh -x build.sh -3rd ${openGauss3rdbinarylibs} -m ${pkg_type}
+    cd ${workspace}/openGauss/hcom4db
+    sh -x build.sh -3rd ${openGauss3rdbinarylibs} -m ${pkg_type}
     cd ${workspace}/openGauss/CBB
     if [[ -n $cbb_commit_id ]];then
       git checkout ${cbb_commit_id}
